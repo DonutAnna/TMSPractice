@@ -33,3 +33,14 @@ test('create order', async ({ page }) => {
 
   });
    
+//Click Order button and verify that it has All orders, pending and quotes etc in the nav bars. Verify it has the table has Bill of Lading # column, Generated On and Pick up Date and Status column and verify the items are more than 10
+
+test('order page', async ({ page }) => {
+    await page.getByText('Create').click();
+    
+    await page.locator('.customSelect__dropdown-indicator').click();
+    await page.getByText('LTL', { exact: true }).click();
+    await page.getByText('Enter customer name', { exact: true }).fill("53770");
+    
+
+  });
