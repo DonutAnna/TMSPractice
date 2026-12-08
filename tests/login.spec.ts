@@ -3,14 +3,14 @@ import { test, expect } from '@playwright/test';
 test.beforeEach('login with valid username and password', async ({ page }) => {
   await page.goto('https://tms.globaltranz.com/');
 
-    await page.locator('#Username').fill("s.duan");
-    await page.locator('#Password').fill("Duan1218!");
+    await page.locator('#Username').fill(process.env.TMS_USERNAME!);
+    await page.locator('#Password').fill(process.env.TMS_PASSWORD!);
     await page.getByRole('button', { name: 'LOGIN' }).click();
 
   await expect(page).toHaveURL('https://tms.globaltranz.com/sales-order-board/ltl');
 });
 
-test.skip('all navigation bars are visible', async ({ page }) => {
+test('all navigation bars are visible', async ({ page }) => {
  
     await expect(page.getByText('Orders', { exact: true })).toBeVisible();
     await expect(page.getByText('Create', { exact: true })).toBeVisible();
@@ -23,12 +23,19 @@ test.skip('all navigation bars are visible', async ({ page }) => {
     await expect(page.getByText('Power BI', { exact: true })).toBeVisible();
 });
 
-test.skip('create order', async ({ page }) => {
+test('create order', async ({ page }) => {
     await page.getByText('Create').click();
     
-    await page.locator('.customSelect__dropdown-indicator').click();
-    await page.getByText('LTL', { exact: true }).click();
-    await page.getByText('Enter customer name', { exact: true }).fill("53770");
+    //await page.locator('.customSelect__dropdown-indicator').click();
+    //await page.getByText('LTL', { exact: true }).click();
+    await page.getByText('Enter customer name', { exact: true }).click();
+    await page.keyboard.type('station demo');
+    await page.locator('[id^="react-select-"][id$="-option-0"]').click();
+
+    await expect(page.getByText('Create Quote', { exact: true })).toBeVisible();
+    await expect(page.getByText('Route Details', { exact: true })).toBeVisible();
+    await expect(page.getByText('Shipping Items', { exact: true })).toBeVisible();
+//PAUSE
     
 
   });
@@ -56,9 +63,12 @@ test('order page', async ({ page }) => {
     const statusCells = page.locator('.ag-cell[col-id="status"]');
     const bolCells = page.locator('.ag-cell[col-id="billOfLading"]');
 
-    expect(await bolCells.count()).toBeGreaterThan(10);
-    expect(await generatedOnCells.count()).toBeGreaterThan(10);
-    expect(await pickupDateCells.count()).toBeGreaterThan(10);
-    expect(await statusCells.count()).toBeGreaterThan(10);
+    // the grid loads its rows slowly, so wait for data before counting
+    await expect(bolCells.first()).toBeVisible({ timeout: 30000 });
+
+    await expect.poll(() => bolCells.count(), { timeout: 30000 }).toBeGreaterThan(10);
+    await expect.poll(() => generatedOnCells.count(), { timeout: 30000 }).toBeGreaterThan(10);
+    await expect.poll(() => pickupDateCells.count(), { timeout: 30000 }).toBeGreaterThan(10);
+    await expect.poll(() => statusCells.count(), { timeout: 30000 }).toBeGreaterThan(10);
     
 });
