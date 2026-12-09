@@ -1,6 +1,0 @@
-[12/8/2026, 10:39:15 PM] 'Can log into production GTZShip without issues'
-[12/8/2026, 10:39:15 PM] 'Rates, Shipments, Reports, Financials, Addresses, Products, Documents, Admin navbars exist'
-[12/8/2026, 10:39:15 PM] 'Can log into production GTZShip without issues'
-[12/8/2026, 10:39:28 PM] 'can create order successfully'
-[12/8/2026, 10:39:23 PM] 'Can log into production GTZShip without issues'
-[12/8/2026, 10:39:38 PM] 'order page shows correct information'
