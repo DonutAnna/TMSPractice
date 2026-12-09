@@ -1,36 +1,6 @@
-[PASS] all navigation bars are visible (5.4s)
-    PASS  line 13: Expect "toHaveURL"
-    PASS  line 19: Expect "toBeVisible"
-    PASS  line 20: Expect "toBeVisible"
-    PASS  line 21: Expect "toBeVisible"
-    PASS  line 22: Expect "toBeVisible"
-    PASS  line 23: Expect "toBeVisible"
-    PASS  line 24: Expect "toBeVisible"
-    PASS  line 25: Expect "toBeVisible"
-    PASS  line 26: Expect "toBeVisible"
-    PASS  line 27: Expect "toBeVisible"
-
-[PASS] create order (10.2s)
-    PASS  line 13: Expect "toHaveURL"
-    PASS  line 40: Expect "toBeVisible"
-    PASS  line 41: Expect "toBeVisible"
-    PASS  line 42: Expect "toBeVisible"
-
-[PASS] order page (16.3s)
-    PASS  line 13: Expect "toHaveURL"
-    PASS  line 52: Expect "toBeVisible"
-    PASS  line 53: Expect "toBeVisible"
-    PASS  line 54: Expect "toBeVisible"
-    PASS  line 61: Expect "toBeVisible"
-    PASS  line 62: Expect "toBeVisible"
-    PASS  line 63: Expect "toBeVisible"
-    PASS  line 64: Expect "toBeVisible"
-    PASS  line 72: Expect "toBeVisible"
-    PASS  line 74: Expect "poll toBeGreaterThan"
-    PASS  line 74: Expect "toBeGreaterThan"
-    PASS  line 75: Expect "poll toBeGreaterThan"
-    PASS  line 75: Expect "toBeGreaterThan"
-    PASS  line 76: Expect "poll toBeGreaterThan"
-    PASS  line 76: Expect "toBeGreaterThan"
-    PASS  line 77: Expect "poll toBeGreaterThan"
-    PASS  line 77: Expect "toBeGreaterThan"
+[12/8/2026, 10:39:15 PM] 'Can log into production GTZShip without issues'
+[12/8/2026, 10:39:15 PM] 'Rates, Shipments, Reports, Financials, Addresses, Products, Documents, Admin navbars exist'
+[12/8/2026, 10:39:15 PM] 'Can log into production GTZShip without issues'
+[12/8/2026, 10:39:28 PM] 'can create order successfully'
+[12/8/2026, 10:39:23 PM] 'Can log into production GTZShip without issues'
+[12/8/2026, 10:39:38 PM] 'order page shows correct information'

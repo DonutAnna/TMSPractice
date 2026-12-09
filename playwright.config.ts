@@ -7,7 +7,7 @@ export default defineConfig({
 
   fullyParallel: true,
 
-  reporter: [['html'], ['./reporters/textReporter.ts', { outputFile: 'testResult.txt' }]],
+  reporter: 'html',
 
   use: {
     baseURL: 'https://tms.globaltranz.com',
