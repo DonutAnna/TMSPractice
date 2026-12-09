@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { createTestLogger } from '../testLogger';
+
 
 test.beforeEach('login with valid username and password', async ({ page }) => {
+  //const { logResult, writeResults } = createTestLogger();
   await page.goto('https://tms.globaltranz.com/');
 
     await page.locator('#Username').fill(process.env.TMS_USERNAME!);
@@ -8,6 +11,7 @@ test.beforeEach('login with valid username and password', async ({ page }) => {
     await page.getByRole('button', { name: 'LOGIN' }).click();
 
   await expect(page).toHaveURL('https://tms.globaltranz.com/sales-order-board/ltl');
+  //logResult('Can log into production GTZShip without issues');
 });
 
 test('all navigation bars are visible', async ({ page }) => {
@@ -21,7 +25,8 @@ test('all navigation bars are visible', async ({ page }) => {
     await expect(page.getByText('Vendor', { exact: true })).toBeVisible();
     await expect(page.getByText('Rate Admin', { exact: true })).toBeVisible();
     await expect(page.getByText('Power BI', { exact: true })).toBeVisible();
-});
+    // logResult('Rates, Shipments, Reports, Financials, Addresses, Products, Documents, Admin navbars exist');
+  });
 
 test('create order', async ({ page }) => {
     await page.getByText('Create').click();
